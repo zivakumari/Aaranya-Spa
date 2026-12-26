@@ -1,0 +1,36 @@
+.gallery-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.gallery-filter__btn {
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-ivory-card);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.gallery-filter__btn:hover {
+  border-color: var(--color-forest);
+  color: var(--color-forest-deep);
+}
+
+.gallery-filter__btn.is-active {
+  background-color: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-ivory);
+}
+
+.gallery-note-wrap {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  max-width: 780px;
+  margin-inline: auto;
+}

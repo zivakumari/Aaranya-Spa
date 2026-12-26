@@ -7,11 +7,13 @@ const SERVICE_OPTIONS = [
   'Swedish Massage',
   'Deep Tissue Massage',
   'Aromatherapy',
-  'Couple Massage',
+  'Couple Spa',
   'Relaxation Massage',
   'Body Spa Treatments',
   'General Enquiry',
 ];
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function EnquiryForm({ defaultService = 'General Enquiry', compact = false }) {
   const [form, setForm] = useState({
@@ -35,7 +37,7 @@ export default function EnquiryForm({ defaultService = 'General Enquiry', compac
     const lines = [
       `Hello ${siteConfig.brandName},`,
       '',
-      `I would like to make an enquiry:`,
+      `I would like to enquire about your spa services and appointment availability:`,
       `• Name: ${form.name.trim()}`,
       `• Phone: ${form.phone.trim()}`,
     ];
@@ -47,12 +49,16 @@ export default function EnquiryForm({ defaultService = 'General Enquiry', compac
   };
 
   const validate = () => {
-    if (!form.name.trim()) {
+    if (!form.name.trim() || form.name.trim().length < 2) {
       setError('Please enter your name so we know how to address you.');
       return false;
     }
     if (!form.phone.trim() || form.phone.replace(/\D/g, '').length < 8) {
       setError('Please enter a valid phone or WhatsApp number.');
+      return false;
+    }
+    if (form.email.trim() && !EMAIL_PATTERN.test(form.email.trim())) {
+      setError('Please enter a valid email address or leave the email field blank.');
       return false;
     }
     return true;
@@ -62,19 +68,29 @@ export default function EnquiryForm({ defaultService = 'General Enquiry', compac
     e.preventDefault();
     if (!validate()) return;
     const url = getWhatsAppLink(buildMessage());
-    window.open(url, '_blank', 'noopener,noreferrer');
+    const opened = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!opened) {
+      setError(
+        `Your browser blocked the popup window. Please contact us directly on WhatsApp (${siteConfig.phoneDisplay}) or call us.`
+      );
+      return;
+    }
     setPreparedMethod('WhatsApp');
   };
 
   const handleEmailSubmit = () => {
     if (!validate()) return;
-    const subject = `Spa Enquiry — ${form.service} (${form.name.trim()})`;
+    const subject = `Appointment Enquiry — ${form.service} (${form.name.trim()})`;
     window.location.href = getMailtoLink(subject, buildMessage());
     setPreparedMethod('Email');
   };
 
   return (
-    <form className={`enquiry-form ${compact ? 'enquiry-form--compact' : ''}`} onSubmit={handleWhatsAppSubmit} noValidate>
+    <form
+      className={`enquiry-form ${compact ? 'enquiry-form--compact' : ''}`}
+      onSubmit={handleWhatsAppSubmit}
+      noValidate
+    >
       <div className="enquiry-form__grid">
         <div className="form-field">
           <label htmlFor={`name-${compact ? 'c' : 'f'}`}>Full Name *</label>

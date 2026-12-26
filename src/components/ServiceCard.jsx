@@ -5,7 +5,7 @@ import { getWhatsAppLink } from '../config/siteConfig';
 import './ServiceCard.css';
 
 export default function ServiceCard({ service }) {
-  const enquiryMsg = `Hello Aaranya Spa, I would like to enquire about ${service.title} in Jaipur.`;
+  const enquiryMsg = `Hello Aaranya Spa, I would like to enquire about ${service.title} and appointment availability at your Vaishali Nagar, Jaipur spa.`;
 
   return (
     <article className="service-card">
@@ -33,7 +33,7 @@ export default function ServiceCard({ service }) {
             className="btn btn-primary btn-sm"
           >
             <MessageCircle size={15} strokeWidth={1.8} aria-hidden="true" />
-            <span>Enquire</span>
+            <span>Enquire Now</span>
           </a>
           <Link to={service.route} className="text-link">
             <span>Explore</span>

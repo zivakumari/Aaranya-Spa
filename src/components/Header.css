@@ -45,7 +45,7 @@
 .desktop-nav {
   display: none;
   align-items: center;
-  gap: 2rem;
+  gap: clamp(1.25rem, 2.2vw, 2rem);
 }
 
 .desktop-nav__link {
@@ -284,6 +284,10 @@
   color: var(--color-text-muted);
   border-bottom: none;
   margin-top: 0.5rem;
+}
+
+.mobile-drawer__toggle {
+  width: 100%;
 }
 
 .mobile-drawer__toggle svg {

@@ -19,18 +19,18 @@ export default function ServicesPage() {
   return (
     <>
       <Seo
-        title="Our Services | Aaranya Spa – Best Spa Experience in Jaipur"
-        description="Explore spa services at Aaranya Spa in Jaipur: Swedish massage, deep tissue massage, aromatherapy, couple massage, relaxation massage, and body spa treatments."
+        title="Our Services | Aaranya Spa – Best Spa in Vaishali Nagar, Jaipur"
+        description="Explore spa services at Aaranya Spa in Vaishali Nagar, Jaipur: Swedish massage, deep tissue massage, aromatherapy, couple spa, relaxation massage, and body spa treatments."
         path="/services"
       />
 
       <PageHero
         eyebrow="Spa Menu"
         title="Our Services"
-        subtitle="Six calm, thoughtfully structured spa experiences designed for rest, ease, and quiet renewal in Jaipur."
+        subtitle="Six calm, thoughtfully structured spa experiences designed for rest, ease, and quiet renewal in Vaishali Nagar, Jaipur."
         breadcrumbLabel="Our Services"
         image={brandImages.swedish}
-        imageAlt="Folded warm ivory linen towels and botanical massage oil arranged at Aaranya Spa"
+        imageAlt="Folded warm ivory linen towels and botanical massage oil arranged at Aaranya Spa in Vaishali Nagar, Jaipur"
       />
 
       <section className="section section-ivory">

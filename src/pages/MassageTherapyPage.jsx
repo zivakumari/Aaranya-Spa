@@ -25,8 +25,8 @@ export default function MassageTherapyPage() {
   return (
     <>
       <Seo
-        title="Massage Therapy in Jaipur | Aaranya Spa"
-        description="Discover restorative massage therapy at Aaranya Spa in Jaipur including Swedish massage, deep tissue massage, and calming relaxation massage tailored to your comfort."
+        title="Massage Therapy in Vaishali Nagar, Jaipur | Aaranya Spa"
+        description="Discover restorative massage therapy at Aaranya Spa in Vaishali Nagar, Jaipur including Swedish massage, deep tissue massage, and calming relaxation massage."
         path="/massage-therapy"
         serviceName="Massage Therapy"
       />
@@ -34,10 +34,10 @@ export default function MassageTherapyPage() {
       <PageHero
         eyebrow="Massage Spa in Jaipur"
         title="Massage Therapy"
-        subtitle="Thoughtful, unhurried bodywork crafted to ease tension, quiet the mind, and help you feel at home in your body again."
+        subtitle="Thoughtful, unhurried bodywork in Vaishali Nagar, Jaipur crafted to ease tension, quiet the mind, and help you feel at home in your body again."
         breadcrumbLabel="Massage Therapy"
         image={brandImages.swedish}
-        imageAlt="Massage room linens, golden botanical oil bottle, and eucalyptus leaves at Aaranya Spa Jaipur"
+        imageAlt="Massage room linens, golden botanical oil bottle, and eucalyptus leaves at Aaranya Spa Vaishali Nagar, Jaipur"
       />
 
       {massageList.map(({ anchor, reverse, service }, idx) => (

@@ -8,6 +8,7 @@ import MassageTherapyPage from './pages/MassageTherapyPage';
 import CoupleSpaPage from './pages/CoupleSpaPage';
 import BodyMassagePage from './pages/BodyMassagePage';
 import AromatherapyPage from './pages/AromatherapyPage';
+import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/couple-spa" element={<CoupleSpaPage />} />
           <Route path="/body-massage" element={<BodyMassagePage />} />
           <Route path="/aromatherapy" element={<AromatherapyPage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/contact-us" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="*" element={<NotFoundPage />} />

@@ -8,8 +8,8 @@ import './CtaBand.css';
 export default function CtaBand({
   eyebrow = 'Begin Your Pause',
   title = 'Ready for a quiet moment away from the rush?',
-  description = 'Reach out directly to check available timings, discuss the treatment best suited for you, or arrange your visit to Aaranya Spa in Jaipur.',
-  whatsappMessage = 'Hello Aaranya Spa, I would like to enquire about booking a session in Jaipur.',
+  description = 'Reach out directly to check available timings, discuss the treatment best suited for you, or arrange your visit to Aaranya Spa in Vaishali Nagar, Jaipur.',
+  whatsappMessage = siteConfig.defaultWhatsappMessage,
 }) {
   return (
     <section className="section section-forest cta-band">
@@ -33,7 +33,7 @@ export default function CtaBand({
               <span>Call {siteConfig.phoneDisplay}</span>
             </a>
             <Link to="/contact-us#booking" className="btn btn-outline-light">
-              <span>Enquiry Form</span>
+              <span>Book Appointment</span>
             </Link>
           </div>
         </Reveal>

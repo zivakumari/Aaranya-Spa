@@ -30,8 +30,8 @@ export default function AromatherapyPage() {
   return (
     <>
       <Seo
-        title="Aromatherapy Spa in Jaipur | Aaranya Spa"
-        description="Experience calming botanical aromatherapy at Aaranya Spa in Jaipur. Gentle massage paired with soothing natural scent notes for deep relaxation."
+        title="Aromatherapy Spa in Vaishali Nagar, Jaipur | Aaranya Spa"
+        description="Experience calming botanical aromatherapy at Aaranya Spa in Vaishali Nagar, Jaipur. Gentle massage paired with soothing natural scent notes for deep relaxation."
         path="/aromatherapy"
         serviceName="Aromatherapy"
       />
@@ -39,10 +39,10 @@ export default function AromatherapyPage() {
       <PageHero
         eyebrow="Sensory Wellness"
         title="Aromatherapy"
-        subtitle="A calm, enveloping experience blending gentle rhythmic touch with soothing natural botanical aromas in Jaipur."
+        subtitle="A calm, enveloping experience blending gentle rhythmic touch with soothing natural botanical aromas in Vaishali Nagar, Jaipur."
         breadcrumbLabel="Aromatherapy"
         image={brandImages.aromatherapy}
-        imageAlt="Amber essential oil bottles, dried lavender, eucalyptus stems, sandalwood, and ivory diffuser"
+        imageAlt="Amber essential oil bottles, dried lavender, eucalyptus stems, sandalwood, and ivory diffuser at Aaranya Spa Jaipur"
       />
 
       <section className="section section-ivory">

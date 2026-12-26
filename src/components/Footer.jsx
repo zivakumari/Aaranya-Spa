@@ -17,8 +17,8 @@ export default function Footer() {
               <BrandLogo variant="light" size="md" showTagline />
             </Link>
             <p className="site-footer__desc">
-              A calm, nature-inspired spa sanctuary in Jaipur thoughtfully created for unhurried
-              rest, restorative body therapies, and quiet renewal.
+              A calm, nature-inspired wellness spa in Vaishali Nagar, Jaipur thoughtfully created for
+              unhurried rest, restorative body therapies, and quiet renewal.
             </p>
           </div>
 
@@ -33,6 +33,9 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/services">Our Services</Link>
+              </li>
+              <li>
+                <Link to="/gallery">Gallery</Link>
               </li>
               <li>
                 <Link to="/contact-us">Contact Us</Link>
@@ -71,9 +74,7 @@ export default function Footer() {
               <li>
                 <MessageCircle size={16} strokeWidth={1.6} aria-hidden="true" />
                 <a
-                  href={getWhatsAppLink(
-                    'Hello Aaranya Spa, I would like to enquire about booking a session in Jaipur.'
-                  )}
+                  href={getWhatsAppLink(siteConfig.defaultWhatsappMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -86,11 +87,13 @@ export default function Footer() {
               </li>
               <li>
                 <MapPin size={16} strokeWidth={1.6} aria-hidden="true" />
-                <span>
-                  {siteConfig.streetAddress
-                    ? `${siteConfig.streetAddress}, ${siteConfig.locationSummary}`
-                    : siteConfig.locationSummary}
-                </span>
+                <a
+                  href={siteConfig.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {siteConfig.fullAddress}
+                </a>
               </li>
             </ul>
           </div>
@@ -101,7 +104,7 @@ export default function Footer() {
             &copy; {year} {siteConfig.brandName}. All rights reserved.
           </p>
           <p className="site-footer__note">
-            Appointments &amp; exact location details are shared directly upon enquiry.
+            Nemi Nagar, Vaishali Nagar, Jaipur · {siteConfig.tagline}
           </p>
         </div>
       </div>

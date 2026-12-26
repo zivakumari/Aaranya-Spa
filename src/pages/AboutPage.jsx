@@ -1,5 +1,6 @@
 import React from 'react';
-import { Leaf, Heart, Sparkles, Compass } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Leaf, Heart, Sparkles, Compass, MapPin } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
@@ -35,18 +36,18 @@ export default function AboutPage() {
   return (
     <>
       <Seo
-        title="About Aaranya Spa | Wellness Spa in Jaipur, Rajasthan"
-        description="Learn about Aaranya Spa in Jaipur—a calm, nature-inspired wellness brand built around unhurried rest, subtle Rajasthani elegance, and thoughtful personal comfort."
+        title="About Aaranya Spa | Best Wellness Spa in Vaishali Nagar, Jaipur"
+        description="Learn about Aaranya Spa in Vaishali Nagar, Jaipur—a calm, nature-inspired wellness spa built around unhurried rest, comfortable spaces, and thoughtful care."
         path="/about-us"
       />
 
       <PageHero
         eyebrow="Our Story"
         title="About Aaranya Spa"
-        subtitle={`${siteConfig.tagline} A peaceful wellness sanctuary in Jaipur inspired by nature and quiet hospitality.`}
+        subtitle={`${siteConfig.tagline} A peaceful wellness spa in Vaishali Nagar, Jaipur inspired by nature and quiet hospitality.`}
         breadcrumbLabel="About Us"
         image={brandImages.aboutSanctuary}
-        imageAlt="Warm sandstone arches and lush indoor greenery welcoming guests at Aaranya Spa in Jaipur"
+        imageAlt="Warm sandstone arches and lush indoor greenery welcoming guests at Aaranya Spa in Vaishali Nagar, Jaipur"
       />
 
       <section className="section section-ivory">
@@ -54,7 +55,7 @@ export default function AboutPage() {
           <Reveal className="detail-split__media">
             <img
               src={brandImages.heroSpa}
-              alt="Peaceful Aaranya Spa treatment room with arched lime-plaster wall and natural light"
+              alt="Peaceful Aaranya Spa treatment room with arched lime-plaster wall and natural light in Vaishali Nagar, Jaipur"
               loading="lazy"
               decoding="async"
               width="720"
@@ -64,16 +65,17 @@ export default function AboutPage() {
 
           <Reveal delay={90} className="detail-split__body">
             <span className="eyebrow">Philosophy</span>
-            <h2 className="detail-split__title">A Gentle Pause in the Heart of Jaipur</h2>
+            <h2 className="detail-split__title">A Gentle Pause in Vaishali Nagar, Jaipur</h2>
             <div className="prose-stack">
               <p>
                 The word <em>Aaranya</em> draws from the serenity of quiet forests—spaces where the
                 rush softens, breathing slows, and attention returns gently to the present moment.
               </p>
               <p>
-                As a new wellness spa in Jaipur, Aaranya Spa is built on a straightforward idea:
-                genuine relaxation does not require loud ornament or crowded schedules. It grows
-                from calm rooms, thoughtful listening, natural botanical notes, and unhurried time.
+                Located on Gandhi Path Rd in Nemi Nagar, Vaishali Nagar, Jaipur, Aaranya Spa is
+                built on a simple idea: genuine relaxation does not require loud ornament or crowded
+                schedules. It grows from calm rooms, thoughtful listening, natural botanical notes,
+                and unhurried time.
               </p>
               <p>
                 Whether you visit us on your own for a restorative massage or arrive together for a
@@ -114,17 +116,22 @@ export default function AboutPage() {
       <section className="section section-ivory">
         <div className="container-narrow">
           <Reveal className="info-note">
-            <strong>Note for Visitors:</strong> Aaranya Spa is a newly introduced spa brand in
-            Jaipur, Rajasthan. Exact street address details, operating hours, and session pricing
-            are shared directly when you enquire via phone, WhatsApp, or email so you always receive
-            accurate, up-to-date information.
+            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+              <MapPin size={15} strokeWidth={1.8} aria-hidden="true" />
+              Visit Us in Vaishali Nagar:
+            </strong>{' '}
+            {siteConfig.fullAddress}. Session timings and pricing details are shared directly when
+            you enquire via phone, WhatsApp, or email.{' '}
+            <Link to="/contact-us#location" className="text-link">
+              View map &amp; directions
+            </Link>
           </Reveal>
         </div>
       </section>
 
       <CtaBand
         eyebrow="Visit Aaranya Spa"
-        title="Plan a calm moment for yourself in Jaipur"
+        title="Plan a calm moment for yourself in Vaishali Nagar"
         description="Speak with us directly to learn about our treatments, preferred timings, and booking details."
       />
     </>

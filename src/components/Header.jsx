@@ -121,6 +121,10 @@ export default function Header() {
               </div>
             </div>
 
+            <NavLink to="/gallery" className="desktop-nav__link">
+              Gallery
+            </NavLink>
+
             <NavLink to="/contact-us" className="desktop-nav__link">
               Contact
             </NavLink>
@@ -131,7 +135,7 @@ export default function Header() {
               to="/contact-us#booking"
               className={`btn btn-sm ${isTransparent ? 'btn-light' : 'btn-primary'}`}
             >
-              Book Enquiry
+              Book Appointment
             </Link>
           </div>
 
@@ -205,6 +209,9 @@ export default function Header() {
             </div>
           </div>
 
+          <NavLink to="/gallery" className="mobile-drawer__link">
+            Gallery
+          </NavLink>
           <NavLink to="/contact-us" className="mobile-drawer__link">
             Contact Us
           </NavLink>
@@ -215,7 +222,7 @@ export default function Header() {
 
         <div className="mobile-drawer__footer">
           <Link to="/contact-us#booking" className="btn btn-primary mobile-drawer__cta">
-            Enquire Now
+            Book Appointment
           </Link>
           <div className="mobile-drawer__quick">
             <a href={siteConfig.phoneHref} className="mobile-drawer__quick-link">
@@ -223,7 +230,7 @@ export default function Header() {
               <span>{siteConfig.phoneDisplay}</span>
             </a>
             <a
-              href={getWhatsAppLink('Hello Aaranya Spa, I would like to enquire about your spa services in Jaipur.')}
+              href={getWhatsAppLink(siteConfig.defaultWhatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className="mobile-drawer__quick-link"

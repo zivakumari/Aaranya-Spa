@@ -18,7 +18,8 @@ import ServiceCard from '../components/ServiceCard';
 import TestimonialsSection from '../components/TestimonialsSection';
 import GallerySection from '../components/GallerySection';
 import EnquiryForm from '../components/EnquiryForm';
-import { brandImages, galleryItems, services } from '../data/services';
+import MapSection from '../components/MapSection';
+import { brandImages, homepageGalleryItems, services } from '../data/services';
 import { getWhatsAppLink, siteConfig } from '../config/siteConfig';
 import './HomePage.css';
 
@@ -31,15 +32,15 @@ const pillars = [
   },
   {
     icon: Feather,
-    title: 'Thoughtful Personal Comfort',
+    title: 'Comfortable Environment',
     description:
       'Before every session, pressure, aroma, and comfort preferences are checked gently so the experience feels truly yours.',
   },
   {
     icon: Sun,
-    title: 'Subtle Rajasthani Elegance',
+    title: 'Serene Vaishali Nagar Setting',
     description:
-      'Soft ivory tones, warm beige textures, and calm forest greens bring a serene sense of place to Jaipur.',
+      'Soft ivory tones, warm beige textures, and calm forest greens bring a peaceful wellness atmosphere to Vaishali Nagar, Jaipur.',
   },
   {
     icon: MessageCircle,
@@ -54,7 +55,7 @@ const ritualSteps = [
     number: '01',
     title: 'Arrive & Unwind',
     description:
-      'Step away from Jaipur’s busy pace into a quiet, softly lit sanctuary designed to slow the senses.',
+      'Step away from Jaipur’s busy pace into a quiet, softly lit sanctuary in Vaishali Nagar designed to slow the senses.',
   },
   {
     number: '02',
@@ -66,7 +67,7 @@ const ritualSteps = [
     number: '03',
     title: 'Restorative Ritual',
     description:
-      'Enjoy an unhurried massage, aromatherapy, couple session, or body spa treatment at your own rhythm.',
+      'Enjoy an unhurried massage, aromatherapy, couple spa session, or body spa treatment at your own rhythm.',
   },
   {
     number: '04',
@@ -80,8 +81,8 @@ export default function HomePage() {
   return (
     <>
       <Seo
-        title="Aaranya Spa – Jaipur | Wellness & Massage Spa in Jaipur"
-        description="Aaranya Spa is a peaceful wellness spa in Jaipur offering Swedish massage, deep tissue massage, aromatherapy, couple spa, relaxation massage, and body spa treatments. Relax. Rejuvenate. Rediscover Yourself."
+        title="Aaranya Spa – Spa in Vaishali Nagar Jaipur | Nemi Nagar & Gandhi Path"
+        description="Experience peace, relaxation, and wellness at Aaranya Spa in Nemi Nagar, Vaishali Nagar, Jaipur near Gandhi Path Rd. Offering massage therapy, aromatherapy, couple spa, and body spa treatments."
         path="/"
       />
 
@@ -90,7 +91,7 @@ export default function HomePage() {
         <div className="hero__bg">
           <img
             src={brandImages.heroSpa}
-            alt="Serene sunlit Aaranya Spa sanctuary room in Jaipur with arched ivory wall, teak massage bed, and fresh jasmine bowl"
+            alt="Serene sunlit Aaranya Spa massage room in Vaishali Nagar, Jaipur with arched ivory wall, teak massage bed, and fresh jasmine bowl"
             width="1600"
             height="900"
             fetchPriority="high"
@@ -100,32 +101,24 @@ export default function HomePage() {
         </div>
 
         <div className="container hero__content">
-          <p className="hero__eyebrow">Aaranya Spa · Jaipur, Rajasthan</p>
+          <p className="hero__eyebrow">Aaranya Spa · Vaishali Nagar, Jaipur</p>
           <h1 className="hero__title">
-            A Quiet Sanctuary for <em>Mind, Body &amp; Soul</em>
+            Experience Peace, Relaxation &amp; Wellness at <em>Aaranya Spa</em>
           </h1>
           <p className="hero__tagline">{siteConfig.tagline}</p>
           <p className="hero__desc">
-            A calm, nature-inspired wellness spa in Jaipur thoughtfully designed for restorative
-            massage therapies, gentle aromatherapy, shared couple sessions, and unhurried body care.
+            Discover a relaxing wellness experience in Vaishali Nagar, Jaipur. Take a break from
+            your busy routine and rediscover your inner balance.
           </p>
 
           <div className="hero__actions">
             <Link to="/contact-us#booking" className="btn btn-light">
-              <span>Book an Enquiry</span>
+              <span>Book Appointment</span>
               <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
             </Link>
-            <a
-              href={getWhatsAppLink(
-                'Hello Aaranya Spa, I would like to enquire about available spa treatments in Jaipur.'
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline-light"
-            >
-              <MessageCircle size={16} strokeWidth={1.8} aria-hidden="true" />
-              <span>WhatsApp Us</span>
-            </a>
+            <Link to="/services" className="btn btn-outline-light">
+              <span>Explore Services</span>
+            </Link>
           </div>
         </div>
       </section>
@@ -137,7 +130,7 @@ export default function HomePage() {
             <div className="arch-frame arch-frame-outline home-about__arch">
               <img
                 src={brandImages.aboutSanctuary}
-                alt="Calm sandstone arched corridor lined with lush greenery inside a peaceful wellness spa in Jaipur"
+                alt="Calm sandstone arched corridor lined with lush greenery inside Aaranya Spa in Vaishali Nagar, Jaipur"
                 loading="lazy"
                 decoding="async"
                 width="760"
@@ -148,18 +141,18 @@ export default function HomePage() {
 
           <Reveal delay={100} className="home-about__content">
             <span className="eyebrow">About Aaranya Spa</span>
-            <h2 className="section-title">Calm Drawn from Nature, Crafted for Jaipur</h2>
+            <h2 className="section-title">A Peaceful Wellness Destination in Vaishali Nagar</h2>
             <div className="prose-stack">
               <p>
                 Inspired by the quiet grace of natural forests and subtle Rajasthani warmth,{' '}
-                <strong>Aaranya Spa</strong> was conceived as a gentle pause in the middle of
-                everyday life. Every detail—from warm ivory plaster and earthy beige textiles to
-                calming botanical aromas—invites you to exhale.
+                <strong>Aaranya Spa</strong> offers a calm sanctuary on Gandhi Path Rd in Nemi
+                Nagar, Vaishali Nagar, Jaipur. Every detail—from warm ivory plaster and earthy beige
+                textiles to gentle botanical aromas—invites you to exhale.
               </p>
               <p>
-                Whether you are seeking a soothing massage spa in Jaipur after a long week, a quiet
-                couple spa experience, or a restorative body treatment, our focus stays simple:
-                thoughtful ambience, unhurried care, and respectful personal comfort.
+                Whether you are searching for a soothing massage spa in Vaishali Nagar, a calm spa
+                near Gandhi Path Jaipur, or a private couple spa in Jaipur, our focus stays simple:
+                thoughtful ambience, unhurried care, and respectful comfort.
               </p>
             </div>
             <div className="home-about__actions">
@@ -174,15 +167,16 @@ export default function HomePage() {
 
       <div className="divider-line" aria-hidden="true" />
 
-      {/* Popular Spa Services */}
+      {/* Our Services */}
       <section className="section section-beige" id="services">
         <div className="container">
           <Reveal className="section-header centered">
-            <span className="eyebrow">Our Offerings</span>
-            <h2 className="section-title">Popular Spa Services</h2>
+            <span className="eyebrow">Our Services</span>
+            <h2 className="section-title">Restorative Spa Experiences</h2>
             <p className="section-subtitle">
-              Choose from six calm, restorative experiences designed around relaxation and natural
-              well-being. Current session details and pricing are shared personally on enquiry.
+              Choose from six calm wellness experiences designed around relaxation and balance in
+              Vaishali Nagar, Jaipur. Current session details and pricing are shared directly on
+              enquiry.
             </p>
           </Reveal>
 
@@ -203,15 +197,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Why Choose Us */}
+      {/* Why Choose Aaranya Spa */}
       <section className="section section-ivory">
         <div className="container">
           <Reveal className="section-header centered">
-            <span className="eyebrow">Why Choose Us</span>
-            <h2 className="section-title">An Approach Grounded in Simplicity &amp; Care</h2>
+            <span className="eyebrow">Why Choose Aaranya Spa</span>
+            <h2 className="section-title">An Approach Grounded in Calm &amp; Care</h2>
             <p className="section-subtitle">
-              We focus on the quiet essentials that make a wellness spa in Jaipur feel genuinely
-              restorative—calm spaces, attentive listening, and natural elegance.
+              We focus on the quiet essentials that make a wellness spa in Vaishali Nagar, Jaipur
+              feel genuinely restorative—peaceful rooms, attentive listening, and natural warmth.
             </p>
           </Reveal>
 
@@ -270,23 +264,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Customer Testimonials (Honest, no fabricated reviews) */}
+      {/* Testimonials (Honest, no fabricated reviews) */}
       <TestimonialsSection />
 
       {/* Gallery */}
       <section className="section section-ivory">
         <div className="container">
           <Reveal className="section-header centered">
-            <span className="eyebrow">Atmosphere</span>
+            <span className="eyebrow">Gallery</span>
             <h2 className="section-title">Inside the Calm</h2>
             <p className="section-subtitle">
-              Earthy textures, soft morning light, natural botanicals, and quiet corners inspired by
-              Jaipur’s serene aesthetic. Tap any photograph to view it closer.
+              A look at our massage room, spa interiors, reception area, relaxation environment, and
+              couple spa setup in Vaishali Nagar, Jaipur. Tap any photo to view closer.
             </p>
           </Reveal>
 
           <Reveal>
-            <GallerySection items={galleryItems} />
+            <GallerySection items={homepageGalleryItems} />
+          </Reveal>
+
+          <Reveal className="home-services__footer">
+            <Link to="/gallery" className="text-link">
+              <span>View full spa gallery</span>
+              <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
+            </Link>
           </Reveal>
         </div>
       </section>
@@ -299,9 +300,9 @@ export default function HomePage() {
               <span className="eyebrow">Contact &amp; Booking</span>
               <h2 className="section-title">Arrange Your Visit to Aaranya Spa</h2>
               <p className="section-subtitle">
-                Send us an enquiry directly using the form, WhatsApp, phone, or email. We will
-                gladly share available appointment timings, treatment details, and directions in
-                Jaipur.
+                Send us a booking enquiry directly using the form, WhatsApp, phone, or email. We
+                will gladly confirm available appointment timings and guide you to our Vaishali
+                Nagar, Jaipur space.
               </p>
 
               <ul className="home-booking__list">
@@ -317,9 +318,7 @@ export default function HomePage() {
                   <div>
                     <span className="home-booking__label">WhatsApp</span>
                     <a
-                      href={getWhatsAppLink(
-                        'Hello Aaranya Spa, I would like to enquire about booking a session in Jaipur.'
-                      )}
+                      href={getWhatsAppLink(siteConfig.defaultWhatsappMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -337,8 +336,14 @@ export default function HomePage() {
                 <li>
                   <MapPin size={18} strokeWidth={1.6} aria-hidden="true" />
                   <div>
-                    <span className="home-booking__label">Location</span>
-                    <span>{siteConfig.locationSummary}</span>
+                    <span className="home-booking__label">Address</span>
+                    <a
+                      href={siteConfig.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {siteConfig.fullAddress}
+                    </a>
                   </div>
                 </li>
                 <li>
@@ -353,7 +358,7 @@ export default function HomePage() {
               <div className="home-booking__specialty-links">
                 <span className="home-booking__sublabel">
                   <Sparkles size={14} strokeWidth={1.6} aria-hidden="true" />
-                  Quick Links
+                  Explore Services
                 </span>
                 <div className="home-booking__chips">
                   <Link to="/massage-therapy">Massage Therapy</Link>
@@ -370,6 +375,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Google Maps Integration */}
+      <MapSection surface="ivory" />
     </>
   );
 }

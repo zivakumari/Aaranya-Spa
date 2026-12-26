@@ -13,8 +13,8 @@ export default function BodyMassagePage() {
   return (
     <>
       <Seo
-        title="Body Massage & Body Spa Treatments in Jaipur | Aaranya Spa"
-        description="Explore calming full-body massage and natural body spa treatments at Aaranya Spa in Jaipur. Thoughtful, restorative care tailored to your comfort."
+        title="Body Massage in Vaishali Nagar, Jaipur | Aaranya Spa"
+        description="Explore calming full-body massage in Vaishali Nagar, Jaipur and natural body spa treatments at Aaranya Spa. Thoughtful, restorative care tailored to your comfort."
         path="/body-massage"
         serviceName="Body Massage and Body Spa Treatments"
       />
@@ -22,10 +22,10 @@ export default function BodyMassagePage() {
       <PageHero
         eyebrow="Full-Body Care"
         title="Body Massage &amp; Spa Treatments"
-        subtitle="Nature-inspired body care rituals and calming full-body massages in Jaipur crafted to ease tiredness and refresh the senses."
+        subtitle="Nature-inspired body care rituals and calming full-body massages in Vaishali Nagar, Jaipur crafted to ease tiredness and refresh the senses."
         breadcrumbLabel="Body Massage"
         image={brandImages.bodySpa}
-        imageAlt="Natural body spa bowls containing botanical scrub, sea salt, and folded towels at Aaranya Spa Jaipur"
+        imageAlt="Natural body spa bowls containing botanical scrub, sea salt, and folded towels at Aaranya Spa Vaishali Nagar, Jaipur"
       />
 
       <section className="section section-ivory">

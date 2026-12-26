@@ -1,7 +1,6 @@
 /**
- * Central editable configuration for Aaranya Spa – Jaipur.
- * Only verified business details are populated. Unknown fields remain null
- * so they are never fabricated in the UI or LocalBusiness structured data.
+ * Central configuration for Aaranya Spa – Vaishali Nagar, Jaipur.
+ * Contains only verified business details supplied by the owner.
  */
 export const siteConfig = {
   brandName: 'Aaranya Spa',
@@ -9,19 +8,30 @@ export const siteConfig = {
   subtitle: 'SPA · JAIPUR',
   tagline: 'Relax. Rejuvenate. Rediscover Yourself.',
 
-  // Verified location (city/region/country only until exact street address is supplied)
+  // Verified business location & full address
+  neighborhood: 'Vaishali Nagar',
+  subLocality: 'Nemi Nagar',
+  road: 'Gandhi Path Rd',
   city: 'Jaipur',
   state: 'Rajasthan',
   country: 'India',
   countryCode: 'IN',
-  locationSummary: 'Jaipur, Rajasthan, India',
+  postalCode: '302021',
+  streetAddress: 'A/33, Gandhi Path Rd, Nemi Nagar, Vaishali Nagar',
+  fullAddress:
+    'A/33, Gandhi Path Rd, Nemi Nagar, Vaishali Nagar, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302021, India',
+  locationSummary: 'Nemi Nagar, Vaishali Nagar, Jaipur, Rajasthan 302021, India',
+  landmarkNote: 'Gandhi Path Rd · Nemi Nagar · Vaishali Nagar, Jaipur',
 
-  // Editable details — set once verified
-  streetAddress: null, // e.g., '123 Example Road, C-Scheme'
-  postalCode: null, // e.g., '302001'
-  openingHoursDisplay: 'Shared upon enquiry', // e.g., 'Daily, 10:00 AM – 8:00 PM'
-  openingHoursSchema: null, // e.g., ['Mo-Su 10:00-20:00']
-  mapEmbedUrl: null, // Optional verified Google Maps embed URL
+  // Operating hours — shared directly on enquiry until confirmed hours are supplied
+  openingHoursDisplay: 'Shared upon enquiry',
+  openingHoursSchema: null,
+
+  // Verified Google Maps integration
+  googleMapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=A%2F33%2C+Gandhi+Path+Rd%2C+Nemi+Nagar%2C+Vaishali+Nagar%2C+Jaipur%2C+Rajasthan+302021',
+  mapEmbedUrl:
+    'https://maps.google.com/maps?q=A%2F33%2C+Gandhi+Path+Rd%2C+Nemi+Nagar%2C+Vaishali+Nagar%2C+Jaipur%2C+Rajasthan+302021&t=&z=16&ie=UTF8&iwloc=&output=embed',
 
   // Verified contact channels
   email: 'Suraj776563@gmail.com',
@@ -31,6 +41,8 @@ export const siteConfig = {
   phoneHref: 'tel:+919202821568',
   whatsappNumber: '919202821568',
   whatsappBaseUrl: 'https://wa.me/919202821568',
+  defaultWhatsappMessage:
+    'Hello Aaranya Spa, I would like to enquire about your spa services and appointment availability.',
 
   // Canonical website URL — update when custom domain is connected on Vercel
   siteUrl: 'https://aaranyaspa.vercel.app',
@@ -42,7 +54,7 @@ export const siteConfig = {
   },
 };
 
-export function getWhatsAppLink(message = '') {
+export function getWhatsAppLink(message = siteConfig.defaultWhatsappMessage) {
   if (!message) return siteConfig.whatsappBaseUrl;
   return `${siteConfig.whatsappBaseUrl}?text=${encodeURIComponent(message)}`;
 }

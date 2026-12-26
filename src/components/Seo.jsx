@@ -25,51 +25,75 @@ function upsertLink(rel, href) {
   el.setAttribute('href', href);
 }
 
+function removeLink(rel) {
+  const el = document.head.querySelector(`link[rel="${rel}"]`);
+  if (el) el.remove();
+}
+
 /**
  * Updates per-page title, meta description, canonical URL, Open Graph tags,
- * and DaySpa / LocalBusiness JSON-LD using ONLY verified business information.
+ * robots directives, and DaySpa / LocalBusiness JSON-LD strictly from verified details.
  */
-export default function Seo({ title, description, path = '/', serviceName = null }) {
+export default function Seo({
+  title,
+  description,
+  path = '/',
+  serviceName = null,
+  noindex = false,
+}) {
   useEffect(() => {
     const canonicalUrl = `${siteConfig.siteUrl}${path === '/' ? '' : path}` || siteConfig.siteUrl;
     document.title = title;
 
     upsertMeta('name', 'description', description);
+    upsertMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
-    upsertMeta('property', 'og:url', canonicalUrl);
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
-    upsertLink('canonical', canonicalUrl);
 
-    // Construct LocalBusiness/DaySpa schema strictly from verified details
+    if (noindex) {
+      removeLink('canonical');
+    } else {
+      upsertMeta('property', 'og:url', canonicalUrl);
+      upsertLink('canonical', canonicalUrl);
+    }
+
     const address = {
       '@type': 'PostalAddress',
+      streetAddress: siteConfig.streetAddress,
       addressLocality: siteConfig.city,
       addressRegion: siteConfig.state,
+      postalCode: siteConfig.postalCode,
       addressCountry: siteConfig.countryCode,
     };
-    if (siteConfig.streetAddress) {
-      address.streetAddress = siteConfig.streetAddress;
-    }
-    if (siteConfig.postalCode) {
-      address.postalCode = siteConfig.postalCode;
-    }
 
     const businessSchema = {
       '@context': 'https://schema.org',
       '@type': 'DaySpa',
       name: siteConfig.brandName,
       description:
-        'A calm, nature-inspired wellness spa in Jaipur, Rajasthan offering massage therapies, aromatherapy, couple spa, and body spa treatments.',
+        'A serene wellness spa in Nemi Nagar, Vaishali Nagar, Jaipur near Gandhi Path Rd offering Swedish massage, deep tissue massage, aromatherapy, couple spa, relaxation massage, and body spa treatments.',
       url: siteConfig.siteUrl,
+      image: `${siteConfig.siteUrl}/images/og-cover.jpg`,
       telephone: siteConfig.phoneRaw,
       email: siteConfig.email,
       address,
-      areaServed: {
-        '@type': 'City',
-        name: siteConfig.city,
-      },
+      hasMap: siteConfig.googleMapsUrl,
+      areaServed: [
+        {
+          '@type': 'Place',
+          name: `${siteConfig.subLocality}, ${siteConfig.neighborhood}, ${siteConfig.city}`,
+        },
+        {
+          '@type': 'Place',
+          name: `${siteConfig.neighborhood}, ${siteConfig.city}`,
+        },
+        {
+          '@type': 'City',
+          name: siteConfig.city,
+        },
+      ],
     };
 
     if (siteConfig.openingHoursSchema && siteConfig.openingHoursSchema.length > 0) {
@@ -87,6 +111,7 @@ export default function Seo({ title, description, path = '/', serviceName = null
               '@type': 'DaySpa',
               name: siteConfig.brandName,
               telephone: siteConfig.phoneRaw,
+              address,
             },
             areaServed: {
               '@type': 'City',
@@ -105,7 +130,7 @@ export default function Seo({ title, description, path = '/', serviceName = null
       document.head.appendChild(script);
     }
     script.textContent = JSON.stringify(payload);
-  }, [title, description, path, serviceName]);
+  }, [title, description, path, serviceName, noindex]);
 
   return null;
 }

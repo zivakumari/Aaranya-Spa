@@ -21,8 +21,8 @@ export default function TestimonialsSection() {
           <h2 className="section-title">Words from Our Guests</h2>
           <p className="section-subtitle">
             {hasVerifiedTestimonials
-              ? 'Reflections shared by guests who have visited Aaranya Spa in Jaipur.'
-              : 'Aaranya Spa is a newly introduced wellness space in Jaipur. We publish only genuine guest feedback—never fabricated reviews or ratings.'}
+              ? 'Reflections shared by guests who have visited Aaranya Spa in Vaishali Nagar, Jaipur.'
+              : 'Aaranya Spa is a newly introduced wellness space in Vaishali Nagar, Jaipur. We publish only genuine guest feedback—never fabricated reviews or ratings.'}
           </p>
         </Reveal>
 
@@ -45,9 +45,9 @@ export default function TestimonialsSection() {
             </div>
             <h3 className="testimonials-empty__title">Welcome to Our Opening Chapter in Jaipur</h3>
             <p className="testimonials-empty__text">
-              As we welcome our first guests to Aaranya Spa, authentic experiences shared after each
-              visit will be featured right here. Have you recently visited or enquired with us? We
-              would truly value hearing your thoughts.
+              As we welcome guests to Aaranya Spa in Vaishali Nagar, genuine reviews shared after
+              each visit will be featured right here. Have you recently visited or enquired with us?
+              We would truly value hearing your thoughts.
             </p>
             <div className="testimonials-empty__actions">
               <a

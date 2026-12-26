@@ -8,8 +8,8 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <Seo
-        title="Privacy Policy | Aaranya Spa – Jaipur"
-        description="Read the Privacy Policy for Aaranya Spa, Jaipur explaining how enquiry details and website communications are handled responsibly."
+        title="Privacy Policy | Aaranya Spa – Vaishali Nagar, Jaipur"
+        description="Read the Privacy Policy for Aaranya Spa, Vaishali Nagar, Jaipur explaining how enquiry details and website communications are handled responsibly."
         path="/privacy-policy"
       />
 
@@ -27,8 +27,8 @@ export default function PrivacyPolicyPage() {
             <p>
               {siteConfig.brandName} (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;)
               respects your privacy. This Privacy Policy describes how information you choose to
-              share when browsing our website or contacting us regarding spa services in{' '}
-              {siteConfig.locationSummary} is handled.
+              share when browsing our website or contacting us regarding spa services at our{' '}
+              {siteConfig.neighborhood}, {siteConfig.city} location is handled.
             </p>
           </div>
 
@@ -56,11 +56,12 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div className="legal-block">
-            <h2>4. Third-Party Links &amp; Services</h2>
+            <h2>4. Third-Party Links &amp; Embedded Services</h2>
             <p>
-              Our site includes direct links to WhatsApp (a Meta service) and external email or
-              telephone apps on your device. When you open WhatsApp or load fonts from Google Fonts,
-              those services operate under their own privacy policies.
+              Our site includes direct links to WhatsApp (a Meta service), external email or
+              telephone apps on your device, Google Fonts for typography, and an embedded Google
+              Maps frame showing our Vaishali Nagar location. When you interact with these third
+              parties, they operate under their own privacy policies.
             </p>
           </div>
 
@@ -86,13 +87,13 @@ export default function PrivacyPolicyPage() {
               <li>
                 Phone: <a href={siteConfig.phoneHref}>{siteConfig.phoneDisplay}</a>
               </li>
-              <li>Location: {siteConfig.locationSummary}</li>
+              <li>Address: {siteConfig.fullAddress}</li>
             </ul>
           </div>
 
           <div className="info-note">
             <strong>Last Updated:</strong> December 2026. This policy may be updated periodically
-            to reflect verified business address details or new website features.
+            to reflect website updates or business information changes.
           </div>
         </div>
       </section>

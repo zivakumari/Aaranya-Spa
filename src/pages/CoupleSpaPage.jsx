@@ -30,8 +30,8 @@ export default function CoupleSpaPage() {
   return (
     <>
       <Seo
-        title="Couple Spa in Jaipur | Private Shared Wellness – Aaranya Spa"
-        description="Enjoy a serene couple spa experience in Jaipur at Aaranya Spa. A calm, nature-inspired setting created for two guests to relax and unwind side by side."
+        title="Couple Spa in Jaipur | Vaishali Nagar – Aaranya Spa"
+        description="Enjoy a serene couple spa in Vaishali Nagar, Jaipur at Aaranya Spa. A calm, nature-inspired setting created for two guests to relax and unwind side by side."
         path="/couple-spa"
         serviceName="Couple Spa"
       />
@@ -39,10 +39,10 @@ export default function CoupleSpaPage() {
       <PageHero
         eyebrow="Shared Serenity"
         title="Couple Spa in Jaipur"
-        subtitle="A calm, understated shared ritual where two guests can unwind side by side in warm natural surroundings."
+        subtitle="A calm, understated shared ritual in Vaishali Nagar where two guests can unwind side by side in warm natural surroundings."
         breadcrumbLabel="Couple Spa"
         image={brandImages.coupleSpa}
-        imageAlt="Private couple spa suite in Jaipur with two teak massage beds dressed in ivory and sand linens"
+        imageAlt="Private couple spa suite in Vaishali Nagar, Jaipur with two teak massage beds dressed in ivory and sand linens"
       />
 
       <section className="section section-ivory">

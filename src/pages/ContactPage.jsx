@@ -1,9 +1,10 @@
 import React from 'react';
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import EnquiryForm from '../components/EnquiryForm';
+import MapSection from '../components/MapSection';
 import { getWhatsAppLink, siteConfig } from '../config/siteConfig';
 import './ContactPage.css';
 import './InnerPages.css';
@@ -12,15 +13,15 @@ export default function ContactPage() {
   return (
     <>
       <Seo
-        title="Contact Us | Aaranya Spa – Jaipur, Rajasthan"
-        description="Contact Aaranya Spa in Jaipur for spa bookings and enquiries. Call +91 9202821568, chat on WhatsApp, or email Suraj776563@gmail.com."
+        title="Contact Us | Aaranya Spa – Nemi Nagar, Vaishali Nagar, Jaipur"
+        description="Contact Aaranya Spa at A/33, Gandhi Path Rd, Nemi Nagar, Vaishali Nagar, Jaipur 302021. Call +91 9202821568, chat on WhatsApp, or email Suraj776563@gmail.com."
         path="/contact-us"
       />
 
       <PageHero
         eyebrow="Get in Touch"
         title="Contact Aaranya Spa"
-        subtitle="Have a question about our spa services, timings, or booking availability in Jaipur? Reach out directly via phone, WhatsApp, or email."
+        subtitle="Have a question about our spa services, appointment availability, or directions in Vaishali Nagar, Jaipur? Reach out directly via phone, WhatsApp, or email."
         breadcrumbLabel="Contact Us"
       />
 
@@ -48,9 +49,7 @@ export default function ContactPage() {
                 <h2 className="contact-card__title">WhatsApp</h2>
                 <p className="contact-card__text">Message us anytime to check slots and details.</p>
                 <a
-                  href={getWhatsAppLink(
-                    'Hello Aaranya Spa, I would like to enquire about your spa services in Jaipur.'
-                  )}
+                  href={getWhatsAppLink(siteConfig.defaultWhatsappMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="contact-card__link"
@@ -78,12 +77,18 @@ export default function ContactPage() {
                 <MapPin size={20} strokeWidth={1.6} />
               </div>
               <div>
-                <h2 className="contact-card__title">Location</h2>
-                <p className="contact-card__text">
-                  {siteConfig.streetAddress
-                    ? `${siteConfig.streetAddress}, ${siteConfig.locationSummary}`
-                    : `${siteConfig.locationSummary}. Exact street address and directions are shared upon enquiry.`}
-                </p>
+                <h2 className="contact-card__title">Address</h2>
+                <p className="contact-card__text">{siteConfig.fullAddress}</p>
+                <a
+                  href={siteConfig.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-card__link"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+                >
+                  <Navigation size={14} strokeWidth={1.8} aria-hidden="true" />
+                  <span>Get Directions on Google Maps</span>
+                </a>
               </div>
             </div>
 
@@ -100,7 +105,7 @@ export default function ContactPage() {
 
           <Reveal delay={90} className="contact-form-wrap">
             <span className="eyebrow">Booking Enquiry</span>
-            <h2 className="contact-form-title">Send a Direct Message</h2>
+            <h2 className="contact-form-title">Send an Appointment Enquiry</h2>
             <p className="contact-form-subtitle">
               Fill in your details below and choose whether to send your enquiry straight through
               WhatsApp or your email app.
@@ -109,6 +114,8 @@ export default function ContactPage() {
           </Reveal>
         </div>
       </section>
+
+      <MapSection surface="beige" />
     </>
   );
 }
