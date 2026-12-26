@@ -1,0 +1,5 @@
+# Update the Sitemap URL below once your custom domain is live on Vercel.
+User-agent: *
+Allow: /
+
+Sitemap: https://aaranyaspa.vercel.app/sitemap.xml

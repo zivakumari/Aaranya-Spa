@@ -1,0 +1,347 @@
+/* Hero */
+.hero {
+  position: relative;
+  min-height: min(88vh, 760px);
+  margin-top: calc(var(--header-height) * -1);
+  padding-top: calc(var(--header-height) + 3rem);
+  padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--color-forest-deep);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(21, 36, 26, 0.84) 0%,
+    rgba(21, 36, 26, 0.62) 48%,
+    rgba(21, 36, 26, 0.28) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  color: var(--color-ivory);
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-soft);
+  margin-bottom: 1.25rem;
+}
+
+.hero__eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background-color: var(--color-gold-soft);
+}
+
+.hero__title {
+  color: var(--color-ivory);
+  font-size: clamp(2.6rem, 6vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1.07;
+  margin-bottom: 1rem;
+  letter-spacing: -0.015em;
+}
+
+.hero__title em {
+  font-style: italic;
+  color: #efe4cf;
+}
+
+.hero__tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  color: var(--color-gold-soft);
+  margin-bottom: 1.2rem;
+}
+
+.hero__desc {
+  font-size: clamp(0.96rem, 1.4vw, 1.06rem);
+  line-height: 1.72;
+  color: rgba(248, 245, 239, 0.88);
+  max-width: 560px;
+  margin-bottom: 2.15rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+/* About Intro */
+.home-about__media {
+  max-width: 500px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.home-about__arch {
+  aspect-ratio: 4 / 4.35;
+  box-shadow: var(--shadow-md);
+}
+
+.home-about__actions {
+  margin-top: 2rem;
+}
+
+/* Services footer link */
+.home-services__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+/* Why Choose Us Pillars */
+.pillar-card {
+  background-color: var(--color-ivory-card);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-sm);
+  padding: 2rem 1.5rem;
+  text-align: left;
+  height: 100%;
+  transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.pillar-card:hover {
+  border-color: var(--color-border);
+  transform: translateY(-3px);
+}
+
+.pillar-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-sage-tint);
+  color: var(--color-forest);
+  margin-bottom: 1.25rem;
+}
+
+.pillar-card__title {
+  font-size: 1.42rem;
+  margin-bottom: 0.55rem;
+}
+
+.pillar-card__desc {
+  font-size: 0.92rem;
+  line-height: 1.66;
+  color: var(--color-text-muted);
+}
+
+/* Experience Section */
+.experience-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.experience-eyebrow {
+  color: var(--color-gold-soft);
+}
+
+.experience-eyebrow::before {
+  background-color: var(--color-gold-soft);
+}
+
+.experience-image {
+  margin-top: 2rem;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid rgba(248, 245, 239, 0.14);
+}
+
+.experience-image img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.experience-steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.experience-step {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 1.25rem;
+  padding-block: 1.65rem;
+  border-bottom: 1px solid rgba(248, 245, 239, 0.15);
+}
+
+.experience-step:first-child {
+  padding-top: 0;
+}
+
+.experience-step:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.experience-step__num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--color-gold-soft);
+}
+
+.experience-step__title {
+  font-size: 1.55rem;
+  margin-bottom: 0.45rem;
+}
+
+.experience-step__desc {
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--color-text-inverse-muted);
+}
+
+/* Booking Section */
+.home-booking__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+.home-booking__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin-top: 2rem;
+}
+
+.home-booking__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.home-booking__list svg {
+  color: var(--color-forest);
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+.home-booking__list div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.home-booking__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.home-booking__list a,
+.home-booking__list span:not(.home-booking__label) {
+  font-size: 0.96rem;
+  color: var(--color-forest-deep);
+  word-break: break-word;
+}
+
+.home-booking__list a:hover {
+  text-decoration: underline;
+}
+
+.home-booking__specialty-links {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.home-booking__sublabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.home-booking__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.home-booking__chips a {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-ivory-card);
+  font-size: 0.82rem;
+  color: var(--color-forest-deep);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.home-booking__chips a:hover {
+  background-color: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-ivory);
+}
+
+@media (min-width: 960px) {
+  .experience-layout {
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: center;
+  }
+
+  .home-booking__grid {
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(21, 36, 26, 0.72) 0%,
+      rgba(21, 36, 26, 0.84) 100%
+    );
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+}
