@@ -4,8 +4,10 @@ import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
+import FaqSection from '../components/FaqSection';
 import CtaBand from '../components/CtaBand';
 import { brandImages } from '../data/services';
+import { bodyMassageFaqs } from '../data/faqs';
 import { getWhatsAppLink } from '../config/siteConfig';
 import './InnerPages.css';
 
@@ -13,10 +15,11 @@ export default function BodyMassagePage() {
   return (
     <>
       <Seo
-        title="Body Massage in Vaishali Nagar, Jaipur | Aaranya Spa"
-        description="Explore calming full-body massage in Vaishali Nagar, Jaipur and natural body spa treatments at Aaranya Spa. Thoughtful, restorative care tailored to your comfort."
+        title="Full Body Massage in Vaishali Nagar, Jaipur | Aaranya"
+        description="Enjoy restorative full body massage and natural body spa treatments at Aaranya Spa in Vaishali Nagar, Jaipur. Personalized comfort and gentle care."
         path="/body-massage"
         serviceName="Body Massage and Body Spa Treatments"
+        faqs={bodyMassageFaqs}
       />
 
       <PageHero
@@ -109,8 +112,15 @@ export default function BodyMassagePage() {
             <div className="prose-stack">
               <p>
                 Not every day calls for the same touch. Some guests arrive wanting the light,
-                flowing stillness of a Swedish or relaxation massage, while others prefer the slow,
-                steady focus of deeper shoulder and back work.
+                flowing stillness of a{' '}
+                <Link to="/swedish-massage-jaipur" className="text-link">
+                  Swedish massage
+                </Link>{' '}
+                or relaxation session, while others prefer the slow, steady focus of a{' '}
+                <Link to="/deep-tissue-massage-jaipur" className="text-link">
+                  deep tissue massage
+                </Link>{' '}
+                for shoulder and back ease.
               </p>
               <p>
                 Share what feels most helpful when you reach out—we will happily discuss session
@@ -120,6 +130,13 @@ export default function BodyMassagePage() {
           </Reveal>
         </div>
       </section>
+
+      <FaqSection
+        eyebrow="Body Massage FAQs"
+        title="Questions About Full Body Massage"
+        items={bodyMassageFaqs}
+        surface="ivory"
+      />
 
       <CtaBand
         eyebrow="Body Spa Enquiries"

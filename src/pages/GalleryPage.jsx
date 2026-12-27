@@ -19,8 +19,8 @@ export default function GalleryPage() {
   return (
     <>
       <Seo
-        title="Gallery | Aaranya Spa – Vaishali Nagar, Jaipur Interiors & Rooms"
-        description="View photographs of Aaranya Spa in Vaishali Nagar, Jaipur—including our massage rooms, spa interiors, reception area, relaxation lounge, and couple spa setup."
+        title="Aaranya Spa Gallery | Vaishali Nagar, Jaipur Interiors"
+        description="Browse photos of Aaranya Spa in Vaishali Nagar, Jaipur—massage rooms, reception area, couple spa suite, relaxation lounge, and calm botanical interiors."
         path="/gallery"
       />
 

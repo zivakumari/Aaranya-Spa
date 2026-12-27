@@ -1,10 +1,13 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Check, Heart, MessageCircle, Sparkles, Clock } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
+import FaqSection from '../components/FaqSection';
 import CtaBand from '../components/CtaBand';
 import { brandImages } from '../data/services';
+import { coupleSpaFaqs } from '../data/faqs';
 import { getWhatsAppLink } from '../config/siteConfig';
 import './InnerPages.css';
 
@@ -31,9 +34,10 @@ export default function CoupleSpaPage() {
     <>
       <Seo
         title="Couple Spa in Jaipur | Vaishali Nagar – Aaranya Spa"
-        description="Enjoy a serene couple spa in Vaishali Nagar, Jaipur at Aaranya Spa. A calm, nature-inspired setting created for two guests to relax and unwind side by side."
+        description="Share quiet relaxation at our couple spa in Vaishali Nagar, Jaipur. Calm, private ambience for two guests at Aaranya Spa on Gandhi Path Rd, Nemi Nagar."
         path="/couple-spa"
         serviceName="Couple Spa"
+        faqs={coupleSpaFaqs}
       />
 
       <PageHero
@@ -98,6 +102,9 @@ export default function CoupleSpaPage() {
                 <MessageCircle size={16} strokeWidth={1.8} aria-hidden="true" />
                 <span>Enquire for Couple Spa</span>
               </a>
+              <Link to="/aromatherapy" className="btn btn-outline">
+                <span>Explore Aromatherapy</span>
+              </Link>
             </div>
           </Reveal>
         </div>
@@ -121,6 +128,13 @@ export default function CoupleSpaPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection
+        eyebrow="Couple Spa FAQs"
+        title="Questions About Couple Spa Visits"
+        items={coupleSpaFaqs}
+        surface="ivory"
+      />
 
       <CtaBand
         eyebrow="Plan Together"

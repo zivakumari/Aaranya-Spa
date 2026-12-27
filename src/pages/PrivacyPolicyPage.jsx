@@ -9,7 +9,7 @@ export default function PrivacyPolicyPage() {
     <>
       <Seo
         title="Privacy Policy | Aaranya Spa – Vaishali Nagar, Jaipur"
-        description="Read the Privacy Policy for Aaranya Spa, Vaishali Nagar, Jaipur explaining how enquiry details and website communications are handled responsibly."
+        description="Read how Aaranya Spa in Vaishali Nagar, Jaipur handles direct WhatsApp and email enquiries responsibly, with no hidden tracking or stored accounts."
         path="/privacy-policy"
       />
 

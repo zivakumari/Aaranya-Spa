@@ -8,10 +8,13 @@ const routeLabels = {
   '/about-us': 'About Us',
   '/services': 'Our Services',
   '/massage-therapy': 'Massage Therapy',
+  '/swedish-massage-jaipur': 'Swedish Massage',
+  '/deep-tissue-massage-jaipur': 'Deep Tissue Massage',
   '/couple-spa': 'Couple Spa',
   '/body-massage': 'Body Massage',
   '/aromatherapy': 'Aromatherapy',
   '/gallery': 'Gallery',
+  '/faq': 'FAQs',
   '/contact-us': 'Contact Us',
   '/privacy-policy': 'Privacy Policy',
 };
@@ -46,13 +49,15 @@ function removeLink(rel) {
 /**
  * Updates per-page title, meta description, canonical URL, Open Graph tags,
  * Twitter Card metadata, robots directives, and DaySpa / LocalBusiness / Service /
- * BreadcrumbList JSON-LD strictly from verified business details.
+ * BreadcrumbList / FAQPage JSON-LD strictly from verified business details.
  */
 export default function Seo({
   title,
   description,
   path = '/',
   serviceName = null,
+  faqs = null,
+  breadcrumbs = null,
   noindex = false,
 }) {
   useEffect(() => {
@@ -105,6 +110,7 @@ export default function Seo({
     };
 
     const businessId = `${siteConfig.siteUrl}/#business`;
+    const sameAs = [siteConfig.social?.instagram, siteConfig.social?.facebook].filter(Boolean);
 
     const businessSchema = {
       '@context': 'https://schema.org',
@@ -149,6 +155,10 @@ export default function Seo({
       },
     };
 
+    if (sameAs.length > 0) {
+      businessSchema.sameAs = sameAs;
+    }
+
     if (siteConfig.openingHoursSchema && siteConfig.openingHoursSchema.length > 0) {
       businessSchema.openingHours = siteConfig.openingHoursSchema;
     }
@@ -171,24 +181,52 @@ export default function Seo({
       });
     }
 
-    if (!noindex && normalizedPath !== '/' && routeLabels[normalizedPath]) {
+    if (!noindex && normalizedPath !== '/') {
+      const trail = breadcrumbs
+        ? breadcrumbs.map((crumb, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: crumb.name,
+            item: crumb.path === '/' ? `${siteConfig.siteUrl}/` : `${siteConfig.siteUrl}${crumb.path}`,
+          }))
+        : routeLabels[normalizedPath]
+          ? [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: `${siteConfig.siteUrl}/`,
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: routeLabels[normalizedPath],
+                item: canonicalUrl,
+              },
+            ]
+          : null;
+
+      if (trail) {
+        schemas.push({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: trail,
+        });
+      }
+    }
+
+    if (!noindex && Array.isArray(faqs) && faqs.length > 0) {
       schemas.push({
         '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: `${siteConfig.siteUrl}/`,
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
           },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: routeLabels[normalizedPath],
-            item: canonicalUrl,
-          },
-        ],
+        })),
       });
     }
 
@@ -200,7 +238,7 @@ export default function Seo({
       document.head.appendChild(script);
     }
     script.textContent = JSON.stringify(schemas.length === 1 ? schemas[0] : schemas);
-  }, [title, description, path, serviceName, noindex]);
+  }, [title, description, path, serviceName, faqs, breadcrumbs, noindex]);
 
   return null;
 }

@@ -38,6 +38,9 @@ export default function Footer() {
                 <Link to="/gallery">Gallery</Link>
               </li>
               <li>
+                <Link to="/faq">FAQs</Link>
+              </li>
+              <li>
                 <Link to="/contact-us">Contact Us</Link>
               </li>
               <li>
@@ -51,6 +54,12 @@ export default function Footer() {
             <ul className="site-footer__links">
               <li>
                 <Link to="/massage-therapy">Massage Therapy</Link>
+              </li>
+              <li>
+                <Link to="/swedish-massage-jaipur">Swedish Massage</Link>
+              </li>
+              <li>
+                <Link to="/deep-tissue-massage-jaipur">Deep Tissue Massage</Link>
               </li>
               <li>
                 <Link to="/couple-spa">Couple Spa</Link>

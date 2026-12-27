@@ -1,5 +1,6 @@
 import React from 'react';
-import { Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Clock, HelpCircle, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
@@ -13,8 +14,8 @@ export default function ContactPage() {
   return (
     <>
       <Seo
-        title="Contact Us | Aaranya Spa – Nemi Nagar, Vaishali Nagar, Jaipur"
-        description="Contact Aaranya Spa at A/33, Gandhi Path Rd, Nemi Nagar, Vaishali Nagar, Jaipur 302021. Call +91 9202821568, chat on WhatsApp, or email Suraj776563@gmail.com."
+        title="Contact Aaranya Spa | Gandhi Path, Vaishali Nagar Jaipur"
+        description="Visit Aaranya Spa at A/33, Gandhi Path Rd, Nemi Nagar, Vaishali Nagar, Jaipur 302021. Call +91 9202821568, chat on WhatsApp, or email for bookings."
         path="/contact-us"
       />
 
@@ -99,6 +100,22 @@ export default function ContactPage() {
               <div>
                 <h2 className="contact-card__title">Hours</h2>
                 <p className="contact-card__text">{siteConfig.openingHoursDisplay}</p>
+              </div>
+            </div>
+
+            <div className="contact-card">
+              <div className="contact-card__icon" aria-hidden="true">
+                <HelpCircle size={20} strokeWidth={1.6} />
+              </div>
+              <div>
+                <h2 className="contact-card__title">Before You Visit</h2>
+                <p className="contact-card__text">
+                  Conveniently situated on Gandhi Path Rd in Nemi Nagar, Vaishali Nagar. Browse quick
+                  answers about sessions, directions, and booking comfort.
+                </p>
+                <Link to="/faq" className="contact-card__link">
+                  View Frequently Asked Questions
+                </Link>
               </div>
             </div>
           </Reveal>

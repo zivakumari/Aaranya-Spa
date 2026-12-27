@@ -26,7 +26,7 @@ export const services = [
     title: 'Swedish Massage',
     category: 'massage',
     categoryLabel: 'Massage Therapy',
-    route: '/massage-therapy#swedish',
+    route: '/swedish-massage-jaipur',
     image: swedishImg,
     imageAlt:
       'Calm Swedish massage table preparation with folded ivory cotton towels, natural oil bottle, and eucalyptus leaves at Aaranya Spa in Vaishali Nagar, Jaipur',
@@ -43,7 +43,7 @@ export const services = [
     title: 'Deep Tissue Massage',
     category: 'massage',
     categoryLabel: 'Massage Therapy',
-    route: '/massage-therapy#deep-tissue',
+    route: '/deep-tissue-massage-jaipur',
     image: deepTissueImg,
     imageAlt:
       'Smooth dark basalt stones, herbal linen poultices, and amber oil bottle arranged on a sandstone tray for deep tissue massage in Vaishali Nagar, Jaipur',

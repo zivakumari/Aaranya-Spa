@@ -19,7 +19,9 @@ import TestimonialsSection from '../components/TestimonialsSection';
 import GallerySection from '../components/GallerySection';
 import EnquiryForm from '../components/EnquiryForm';
 import MapSection from '../components/MapSection';
+import FaqSection from '../components/FaqSection';
 import { brandImages, homepageGalleryItems, services } from '../data/services';
+import { homeFaqs } from '../data/faqs';
 import { getWhatsAppLink, siteConfig } from '../config/siteConfig';
 import './HomePage.css';
 
@@ -81,9 +83,10 @@ export default function HomePage() {
   return (
     <>
       <Seo
-        title="Aaranya Spa – Spa in Vaishali Nagar Jaipur | Nemi Nagar & Gandhi Path"
-        description="Experience peace, relaxation, and wellness at Aaranya Spa in Nemi Nagar, Vaishali Nagar, Jaipur near Gandhi Path Rd. Offering massage therapy, aromatherapy, couple spa, and body spa treatments."
+        title="Aaranya Spa – Spa in Vaishali Nagar, Jaipur | Gandhi Path"
+        description="Relax at Aaranya Spa in Nemi Nagar, Vaishali Nagar, Jaipur near Gandhi Path Rd. Enjoy massage therapy, aromatherapy, couple spa & body spa care."
         path="/"
+        faqs={homeFaqs}
       />
 
       {/* Hero Section */}
@@ -362,9 +365,12 @@ export default function HomePage() {
                 </span>
                 <div className="home-booking__chips">
                   <Link to="/massage-therapy">Massage Therapy</Link>
+                  <Link to="/swedish-massage-jaipur">Swedish Massage</Link>
+                  <Link to="/deep-tissue-massage-jaipur">Deep Tissue</Link>
                   <Link to="/couple-spa">Couple Spa</Link>
                   <Link to="/body-massage">Body Massage</Link>
                   <Link to="/aromatherapy">Aromatherapy</Link>
+                  <Link to="/faq">FAQs</Link>
                 </div>
               </div>
             </Reveal>
@@ -378,6 +384,15 @@ export default function HomePage() {
 
       {/* Google Maps Integration */}
       <MapSection surface="ivory" />
+
+      {/* Frequently Asked Questions */}
+      <FaqSection
+        eyebrow="FAQs"
+        title="Frequently Asked Questions"
+        subtitle="Quick answers about visiting Aaranya Spa in Nemi Nagar, Vaishali Nagar, Jaipur."
+        items={homeFaqs}
+        surface="beige"
+      />
     </>
   );
 }

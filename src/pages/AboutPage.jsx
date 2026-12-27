@@ -36,8 +36,8 @@ export default function AboutPage() {
   return (
     <>
       <Seo
-        title="About Aaranya Spa | Best Wellness Spa in Vaishali Nagar, Jaipur"
-        description="Learn about Aaranya Spa in Vaishali Nagar, Jaipur—a calm, nature-inspired wellness spa built around unhurried rest, comfortable spaces, and thoughtful care."
+        title="About Aaranya Spa | Wellness Spa in Vaishali Nagar"
+        description="Discover Aaranya Spa in Nemi Nagar, Vaishali Nagar, Jaipur—a serene wellness spa built around nature-inspired calm, comfort, and honest hospitality."
         path="/about-us"
       />
 
@@ -124,7 +124,12 @@ export default function AboutPage() {
             you enquire via phone, WhatsApp, or email.{' '}
             <Link to="/contact-us#location" className="text-link">
               View map &amp; directions
+            </Link>{' '}
+            or read our{' '}
+            <Link to="/faq" className="text-link">
+              frequently asked questions
             </Link>
+            .
           </Reveal>
         </div>
       </section>

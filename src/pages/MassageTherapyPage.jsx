@@ -1,5 +1,6 @@
 import React from 'react';
-import { Check, MessageCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
@@ -9,9 +10,9 @@ import { getWhatsAppLink } from '../config/siteConfig';
 import './InnerPages.css';
 
 const massageIds = [
-  { id: 'swedish-massage', anchor: 'swedish', reverse: false },
-  { id: 'deep-tissue-massage', anchor: 'deep-tissue', reverse: true },
-  { id: 'relaxation-massage', anchor: 'relaxation', reverse: false },
+  { id: 'swedish-massage', anchor: 'swedish', reverse: false, detailLink: '/swedish-massage-jaipur', detailLabel: 'Swedish Massage Guide' },
+  { id: 'deep-tissue-massage', anchor: 'deep-tissue', reverse: true, detailLink: '/deep-tissue-massage-jaipur', detailLabel: 'Deep Tissue Guide' },
+  { id: 'relaxation-massage', anchor: 'relaxation', reverse: false, detailLink: '/body-massage', detailLabel: 'Full Body Massage' },
 ];
 
 export default function MassageTherapyPage() {
@@ -25,8 +26,8 @@ export default function MassageTherapyPage() {
   return (
     <>
       <Seo
-        title="Massage Therapy in Vaishali Nagar, Jaipur | Aaranya Spa"
-        description="Discover restorative massage therapy at Aaranya Spa in Vaishali Nagar, Jaipur including Swedish massage, deep tissue massage, and calming relaxation massage."
+        title="Massage Spa in Vaishali Nagar, Jaipur | Aaranya Spa"
+        description="Unwind with soothing massage therapy in Vaishali Nagar, Jaipur. Choose Swedish, deep tissue, or relaxation massage at Aaranya Spa near Gandhi Path Rd."
         path="/massage-therapy"
         serviceName="Massage Therapy"
       />
@@ -40,7 +41,7 @@ export default function MassageTherapyPage() {
         imageAlt="Massage room linens, golden botanical oil bottle, and eucalyptus leaves at Aaranya Spa Vaishali Nagar, Jaipur"
       />
 
-      {massageList.map(({ anchor, reverse, service }, idx) => (
+      {massageList.map(({ anchor, reverse, detailLink, detailLabel, service }, idx) => (
         <section
           key={service.id}
           id={anchor}
@@ -82,6 +83,12 @@ export default function MassageTherapyPage() {
                   <MessageCircle size={16} strokeWidth={1.8} aria-hidden="true" />
                   <span>Enquire for {service.title}</span>
                 </a>
+                {detailLink && (
+                  <Link to={detailLink} className="btn btn-outline">
+                    <span>{detailLabel}</span>
+                    <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             </Reveal>
           </div>

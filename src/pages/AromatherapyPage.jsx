@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Check, Flower2, Leaf, MessageCircle, Wind } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/PageHero';
@@ -30,8 +31,8 @@ export default function AromatherapyPage() {
   return (
     <>
       <Seo
-        title="Aromatherapy Spa in Vaishali Nagar, Jaipur | Aaranya Spa"
-        description="Experience calming botanical aromatherapy at Aaranya Spa in Vaishali Nagar, Jaipur. Gentle massage paired with soothing natural scent notes for deep relaxation."
+        title="Aromatherapy in Jaipur | Vaishali Nagar – Aaranya Spa"
+        description="Calm your senses with botanical aromatherapy in Jaipur at Aaranya Spa, Vaishali Nagar. Gentle massage paired with lavender, eucalyptus & warm notes."
         path="/aromatherapy"
         serviceName="Aromatherapy"
       />
@@ -99,6 +100,9 @@ export default function AromatherapyPage() {
                 <MessageCircle size={16} strokeWidth={1.8} aria-hidden="true" />
                 <span>Enquire for Aromatherapy</span>
               </a>
+              <Link to="/swedish-massage-jaipur" className="btn btn-outline">
+                <span>View Swedish Massage</span>
+              </Link>
             </div>
           </Reveal>
         </div>

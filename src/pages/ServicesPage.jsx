@@ -19,8 +19,8 @@ export default function ServicesPage() {
   return (
     <>
       <Seo
-        title="Our Services | Aaranya Spa – Best Spa in Vaishali Nagar, Jaipur"
-        description="Explore spa services at Aaranya Spa in Vaishali Nagar, Jaipur: Swedish massage, deep tissue massage, aromatherapy, couple spa, relaxation massage, and body spa treatments."
+        title="Spa Services in Vaishali Nagar, Jaipur | Aaranya Spa"
+        description="Explore Swedish massage, deep tissue massage, aromatherapy, couple spa, relaxation massage & body spa treatments at Aaranya Spa, Vaishali Nagar, Jaipur."
         path="/services"
       />
 

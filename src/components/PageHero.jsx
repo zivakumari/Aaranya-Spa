@@ -3,7 +3,15 @@ import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import './PageHero.css';
 
-export default function PageHero({ eyebrow, title, subtitle, breadcrumbLabel, image, imageAlt }) {
+export default function PageHero({
+  eyebrow,
+  title,
+  subtitle,
+  breadcrumbLabel,
+  parentBreadcrumb,
+  image,
+  imageAlt,
+}) {
   return (
     <section className={`page-hero ${image ? 'page-hero--with-image' : ''}`}>
       <div className="container page-hero__inner">
@@ -11,6 +19,12 @@ export default function PageHero({ eyebrow, title, subtitle, breadcrumbLabel, im
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
             <ChevronRight size={14} strokeWidth={1.6} aria-hidden="true" />
+            {parentBreadcrumb && (
+              <>
+                <Link to={parentBreadcrumb.to}>{parentBreadcrumb.label}</Link>
+                <ChevronRight size={14} strokeWidth={1.6} aria-hidden="true" />
+              </>
+            )}
             <span aria-current="page">{breadcrumbLabel || title}</span>
           </nav>
 

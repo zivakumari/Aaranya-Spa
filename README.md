@@ -16,10 +16,13 @@ A responsive, SEO-ready React + Vite website for **Aaranya Spa** in Jaipur, Raja
 - `/about-us` — About Us
 - `/services` — Our Services (with category filters)
 - `/massage-therapy` — Massage Therapy
+- `/swedish-massage-jaipur` — Swedish Massage in Jaipur
+- `/deep-tissue-massage-jaipur` — Deep Tissue Massage in Jaipur
 - `/couple-spa` — Couple Spa
 - `/body-massage` — Body Massage
 - `/aromatherapy` — Aromatherapy
 - `/gallery` — Gallery
+- `/faq` — Frequently Asked Questions
 - `/contact-us` — Contact Us & Booking Enquiry
 - `/privacy-policy` — Privacy Policy
 
