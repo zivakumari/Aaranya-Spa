@@ -14,7 +14,7 @@ export default function Footer() {
         <div className="site-footer__grid">
           <div className="site-footer__brand">
             <Link to="/" aria-label="Aaranya Spa Home" className="site-footer__logo-link">
-              <BrandLogo variant="light" size="md" showTagline />
+              <BrandLogo variant="light" layout="stacked" size="lg" showTagline />
             </Link>
             <p className="site-footer__desc">
               A calm, nature-inspired wellness spa in Vaishali Nagar, Jaipur thoughtfully created for

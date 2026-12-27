@@ -22,7 +22,14 @@ export default function PageHero({ eyebrow, title, subtitle, breadcrumbLabel, im
         {image && (
           <div className="page-hero__media">
             <div className="arch-frame arch-frame-outline page-hero__arch">
-              <img src={image} alt={imageAlt} width="720" height="540" decoding="async" />
+              <img
+                src={image}
+                alt={imageAlt}
+                width="720"
+                height="540"
+                fetchPriority="high"
+                decoding="async"
+              />
             </div>
           </div>
         )}

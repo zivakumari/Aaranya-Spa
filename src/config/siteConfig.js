@@ -44,8 +44,8 @@ export const siteConfig = {
   defaultWhatsappMessage:
     'Hello Aaranya Spa, I would like to enquire about your spa services and appointment availability.',
 
-  // Canonical website URL — update when custom domain is connected on Vercel
-  siteUrl: 'https://aaranyaspa.vercel.app',
+  // Official production domain (preferred www HTTPS origin)
+  siteUrl: 'https://www.aaranyaspa.store',
 
   // Optional social links — keep null until official profiles exist
   social: {

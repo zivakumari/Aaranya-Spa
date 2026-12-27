@@ -19,6 +19,7 @@ A responsive, SEO-ready React + Vite website for **Aaranya Spa** in Jaipur, Raja
 - `/couple-spa` — Couple Spa
 - `/body-massage` — Body Massage
 - `/aromatherapy` — Aromatherapy
+- `/gallery` — Gallery
 - `/contact-us` — Contact Us & Booking Enquiry
 - `/privacy-policy` — Privacy Policy
 
@@ -42,7 +43,7 @@ Verified guest testimonials can be added (once collected) in:
 - `src/data/testimonials.js`
 
 ## Deployment on Vercel & SEO Checklist
-1. Push this repository to GitHub/GitLab/Bitbucket and import it into Vercel (`vercel.json` is preconfigured).
-2. Once your live domain is connected, update `siteUrl` in `src/config/siteConfig.js`, plus the domain URLs in `public/sitemap.xml` and `public/robots.txt`.
+1. Push this repository to GitHub/GitLab/Bitbucket and import it into Vercel (`vercel.json` is preconfigured with `trailingSlash: false`, non-www → www redirect, HSTS, caching, and SPA rewrites).
+2. Connect `www.aaranyaspa.store` as the primary domain in Vercel and set `aaranyaspa.store` to redirect permanently to `https://www.aaranyaspa.store/`.
 3. Uncomment and replace the `google-site-verification` meta tag in `index.html` to verify the property in Google Search Console.
-4. Submit `https://<your-domain>/sitemap.xml` in Google Search Console.
+4. Submit `https://www.aaranyaspa.store/sitemap.xml` in Google Search Console.

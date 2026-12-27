@@ -1,7 +1,20 @@
 import { useEffect } from 'react';
 import { siteConfig } from '../config/siteConfig';
+import { services } from '../data/services';
 
 const SCHEMA_SCRIPT_ID = 'aaranya-spa-jsonld';
+
+const routeLabels = {
+  '/about-us': 'About Us',
+  '/services': 'Our Services',
+  '/massage-therapy': 'Massage Therapy',
+  '/couple-spa': 'Couple Spa',
+  '/body-massage': 'Body Massage',
+  '/aromatherapy': 'Aromatherapy',
+  '/gallery': 'Gallery',
+  '/contact-us': 'Contact Us',
+  '/privacy-policy': 'Privacy Policy',
+};
 
 function upsertMeta(attrName, attrValue, content) {
   if (!content) return;
@@ -32,7 +45,8 @@ function removeLink(rel) {
 
 /**
  * Updates per-page title, meta description, canonical URL, Open Graph tags,
- * robots directives, and DaySpa / LocalBusiness JSON-LD strictly from verified details.
+ * Twitter Card metadata, robots directives, and DaySpa / LocalBusiness / Service /
+ * BreadcrumbList JSON-LD strictly from verified business details.
  */
 export default function Seo({
   title,
@@ -42,15 +56,37 @@ export default function Seo({
   noindex = false,
 }) {
   useEffect(() => {
-    const canonicalUrl = `${siteConfig.siteUrl}${path === '/' ? '' : path}` || siteConfig.siteUrl;
+    const normalizedPath = path === '/' ? '/' : path.replace(/\/+$/, '');
+    const canonicalUrl = `${siteConfig.siteUrl}${normalizedPath}`;
+    const ogImageUrl = `${siteConfig.siteUrl}/images/og-cover.jpg`;
+    const logoUrl = `${siteConfig.siteUrl}/apple-touch-icon.png`;
+
     document.title = title;
 
     upsertMeta('name', 'description', description);
     upsertMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
+    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:site_name', siteConfig.brandName);
+    upsertMeta('property', 'og:locale', 'en_IN');
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
+    upsertMeta('property', 'og:image', ogImageUrl);
+    upsertMeta('property', 'og:image:width', '1344');
+    upsertMeta('property', 'og:image:height', '756');
+    upsertMeta(
+      'property',
+      'og:image:alt',
+      'Serene sunlit massage room at Aaranya Spa in Vaishali Nagar, Jaipur'
+    );
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
+    upsertMeta('name', 'twitter:image', ogImageUrl);
+    upsertMeta(
+      'name',
+      'twitter:image:alt',
+      'Serene sunlit massage room at Aaranya Spa in Vaishali Nagar, Jaipur'
+    );
 
     if (noindex) {
       removeLink('canonical');
@@ -68,14 +104,18 @@ export default function Seo({
       addressCountry: siteConfig.countryCode,
     };
 
+    const businessId = `${siteConfig.siteUrl}/#business`;
+
     const businessSchema = {
       '@context': 'https://schema.org',
-      '@type': 'DaySpa',
+      '@type': ['DaySpa', 'LocalBusiness'],
+      '@id': businessId,
       name: siteConfig.brandName,
       description:
         'A serene wellness spa in Nemi Nagar, Vaishali Nagar, Jaipur near Gandhi Path Rd offering Swedish massage, deep tissue massage, aromatherapy, couple spa, relaxation massage, and body spa treatments.',
-      url: siteConfig.siteUrl,
-      image: `${siteConfig.siteUrl}/images/og-cover.jpg`,
+      url: `${siteConfig.siteUrl}/`,
+      logo: logoUrl,
+      image: ogImageUrl,
       telephone: siteConfig.phoneRaw,
       email: siteConfig.email,
       address,
@@ -94,33 +134,63 @@ export default function Seo({
           name: siteConfig.city,
         },
       ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Spa & Wellness Services',
+        itemListElement: services.map((service) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: service.title,
+            description: service.shortDescription,
+            url: `${siteConfig.siteUrl}${service.route.split('#')[0]}`,
+          },
+        })),
+      },
     };
 
     if (siteConfig.openingHoursSchema && siteConfig.openingHoursSchema.length > 0) {
       businessSchema.openingHours = siteConfig.openingHoursSchema;
     }
 
-    const payload = serviceName
-      ? [
-          businessSchema,
+    const schemas = [businessSchema];
+
+    if (serviceName) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: serviceName,
+        provider: {
+          '@id': businessId,
+        },
+        areaServed: {
+          '@type': 'City',
+          name: siteConfig.city,
+        },
+        url: canonicalUrl,
+      });
+    }
+
+    if (!noindex && normalizedPath !== '/' && routeLabels[normalizedPath]) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
           {
-            '@context': 'https://schema.org',
-            '@type': 'Service',
-            name: serviceName,
-            provider: {
-              '@type': 'DaySpa',
-              name: siteConfig.brandName,
-              telephone: siteConfig.phoneRaw,
-              address,
-            },
-            areaServed: {
-              '@type': 'City',
-              name: siteConfig.city,
-            },
-            url: canonicalUrl,
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${siteConfig.siteUrl}/`,
           },
-        ]
-      : businessSchema;
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: routeLabels[normalizedPath],
+            item: canonicalUrl,
+          },
+        ],
+      });
+    }
 
     let script = document.getElementById(SCHEMA_SCRIPT_ID);
     if (!script) {
@@ -129,7 +199,7 @@ export default function Seo({
       script.id = SCHEMA_SCRIPT_ID;
       document.head.appendChild(script);
     }
-    script.textContent = JSON.stringify(payload);
+    script.textContent = JSON.stringify(schemas.length === 1 ? schemas[0] : schemas);
   }, [title, description, path, serviceName, noindex]);
 
   return null;
