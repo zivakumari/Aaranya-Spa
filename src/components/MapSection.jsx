@@ -60,6 +60,10 @@ export default function MapSection({
                 <span>Message us on WhatsApp</span>
               </a>
             </p>
+            <p className="map-address-card__landmark" style={{ marginTop: '0.85rem' }}>
+              Conveniently accessible from Nemi Nagar, Chitrakoot, Nirman Nagar, Queen’s Road, Sirsi
+              Road, Ajmer Road, Mansarovar &amp; Bani Park (approx. 10 KM around Vaishali Nagar).
+            </p>
           </Reveal>
 
           <Reveal delay={90} className="map-frame-wrap">

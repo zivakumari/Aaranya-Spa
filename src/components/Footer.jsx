@@ -5,6 +5,22 @@ import BrandLogo from './BrandLogo';
 import { siteConfig, getWhatsAppLink } from '../config/siteConfig';
 import './Footer.css';
 
+const guideLinks = [
+  { label: 'Spa in Vaishali Nagar', to: '/spa-in-vaishali-nagar-jaipur' },
+  { label: 'Wellness Spa Jaipur', to: '/best-spa-in-jaipur' },
+  { label: 'Relaxation Massage', to: '/relaxation-massage-jaipur' },
+  { label: 'Back Massage', to: '/back-massage-jaipur' },
+  { label: 'Head & Shoulder', to: '/head-and-shoulder-massage-jaipur' },
+  { label: 'Stress Relief', to: '/stress-relief-massage-jaipur' },
+  { label: 'Thai Massage Guide', to: '/thai-massage-jaipur' },
+  { label: 'Foot Reflexology Guide', to: '/foot-reflexology-jaipur' },
+  { label: 'Spa Packages', to: '/spa-packages-jaipur' },
+  { label: 'Spa Pricing Guide', to: '/spa-price-jaipur' },
+  { label: 'Spa Etiquette', to: '/spa-etiquette-guide' },
+  { label: 'Massage Benefits', to: '/benefits-of-massage-therapy' },
+  { label: 'How to Choose a Spa', to: '/how-to-choose-a-spa' },
+];
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -38,13 +54,19 @@ export default function Footer() {
                 <Link to="/gallery">Gallery</Link>
               </li>
               <li>
+                <Link to="/blog">Wellness Blog</Link>
+              </li>
+              <li>
+                <Link to="/customer-reviews">Customer Reviews</Link>
+              </li>
+              <li>
                 <Link to="/faq">FAQs</Link>
               </li>
               <li>
-                <Link to="/contact-us">Contact Us</Link>
+                <Link to="/book-appointment">Book Appointment</Link>
               </li>
               <li>
-                <Link to="/privacy-policy">Privacy Policy</Link>
+                <Link to="/contact-us">Contact Us</Link>
               </li>
             </ul>
           </div>
@@ -69,6 +91,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/aromatherapy">Aromatherapy</Link>
+              </li>
+              <li>
+                <Link to="/spa-packages-jaipur">Spa Packages</Link>
+              </li>
+              <li>
+                <Link to="/spa-price-jaipur">Pricing Guide</Link>
               </li>
             </ul>
           </div>
@@ -108,12 +136,25 @@ export default function Footer() {
           </div>
         </div>
 
+        <nav className="site-footer__guides" aria-label="Spa guides and local pages">
+          <span className="site-footer__guides-label">Guides:</span>
+          {guideLinks.map((item) => (
+            <Link key={item.to} to={item.to} className="site-footer__guide-link">
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
         <div className="site-footer__bottom">
           <p>
             &copy; {year} {siteConfig.brandName}. All rights reserved.
           </p>
           <p className="site-footer__note">
-            Nemi Nagar, Vaishali Nagar, Jaipur · {siteConfig.tagline}
+            <Link to="/privacy-policy">Privacy Policy</Link>
+            {' · '}
+            <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
+            {' · '}
+            Vaishali Nagar, Jaipur
           </p>
         </div>
       </div>

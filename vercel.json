@@ -1,4 +1,5 @@
 {
+  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     {
@@ -11,12 +12,6 @@
       ],
       "destination": "https://www.aaranyaspa.store/:path*",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/((?!assets/|images/|robots\\.txt|sitemap\\.xml|favicon\\.ico|favicon\\.png|favicon-32x32\\.png|apple-touch-icon\\.png).*)",
-      "destination": "/index.html"
     }
   ],
   "headers": [

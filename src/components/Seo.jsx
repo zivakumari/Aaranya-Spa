@@ -1,23 +1,13 @@
-import { useEffect } from 'react';
-import { siteConfig } from '../config/siteConfig';
-import { services } from '../data/services';
+import React, { createContext, useContext, useEffect } from 'react';
+import { buildSeoPayload } from '../lib/seoBuilder';
 
 const SCHEMA_SCRIPT_ID = 'aaranya-spa-jsonld';
 
-const routeLabels = {
-  '/about-us': 'About Us',
-  '/services': 'Our Services',
-  '/massage-therapy': 'Massage Therapy',
-  '/swedish-massage-jaipur': 'Swedish Massage',
-  '/deep-tissue-massage-jaipur': 'Deep Tissue Massage',
-  '/couple-spa': 'Couple Spa',
-  '/body-massage': 'Body Massage',
-  '/aromatherapy': 'Aromatherapy',
-  '/gallery': 'Gallery',
-  '/faq': 'FAQs',
-  '/contact-us': 'Contact Us',
-  '/privacy-policy': 'Privacy Policy',
-};
+/**
+ * Optional context used strictly during build-time prerendering (`src/entry-server.jsx`)
+ * so `scripts/prerender.mjs` collects the exact per-route `<head>` metadata and JSON-LD.
+ */
+export const SeoCollectorContext = createContext(null);
 
 function upsertMeta(attrName, attrValue, content) {
   if (!content) return;
@@ -48,186 +38,44 @@ function removeLink(rel) {
 
 /**
  * Updates per-page title, meta description, canonical URL, Open Graph tags,
- * Twitter Card metadata, robots directives, and DaySpa / LocalBusiness / Service /
- * BreadcrumbList / FAQPage JSON-LD strictly from verified business details.
+ * Twitter Card metadata, robots directives, and Schema.org @graph JSON-LD.
  */
-export default function Seo({
-  title,
-  description,
-  path = '/',
-  serviceName = null,
-  faqs = null,
-  breadcrumbs = null,
-  noindex = false,
-}) {
+export default function Seo(props) {
+  const collector = useContext(SeoCollectorContext);
+  const payload = buildSeoPayload(props);
+
+  // Capture synchronously during SSR / prerendering
+  if (collector) {
+    collector.seo = payload;
+  }
+
   useEffect(() => {
-    const normalizedPath = path === '/' ? '/' : path.replace(/\/+$/, '');
-    const canonicalUrl = `${siteConfig.siteUrl}${normalizedPath}`;
-    const ogImageUrl = `${siteConfig.siteUrl}/images/og-cover.jpg`;
-    const logoUrl = `${siteConfig.siteUrl}/apple-touch-icon.png`;
+    document.title = payload.title;
 
-    document.title = title;
-
-    upsertMeta('name', 'description', description);
-    upsertMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
-    upsertMeta('property', 'og:type', 'website');
-    upsertMeta('property', 'og:site_name', siteConfig.brandName);
-    upsertMeta('property', 'og:locale', 'en_IN');
-    upsertMeta('property', 'og:title', title);
-    upsertMeta('property', 'og:description', description);
-    upsertMeta('property', 'og:image', ogImageUrl);
+    upsertMeta('name', 'description', payload.description);
+    upsertMeta('name', 'robots', payload.robots);
+    upsertMeta('property', 'og:type', payload.ogType);
+    upsertMeta('property', 'og:site_name', payload.siteName);
+    upsertMeta('property', 'og:locale', payload.locale);
+    upsertMeta('property', 'og:title', payload.title);
+    upsertMeta('property', 'og:description', payload.description);
+    upsertMeta('property', 'og:image', payload.ogImageUrl);
     upsertMeta('property', 'og:image:width', '1344');
     upsertMeta('property', 'og:image:height', '756');
-    upsertMeta(
-      'property',
-      'og:image:alt',
-      'Serene sunlit massage room at Aaranya Spa in Vaishali Nagar, Jaipur'
-    );
+    upsertMeta('property', 'og:image:alt', payload.ogImageAlt);
     upsertMeta('name', 'twitter:card', 'summary_large_image');
-    upsertMeta('name', 'twitter:title', title);
-    upsertMeta('name', 'twitter:description', description);
-    upsertMeta('name', 'twitter:image', ogImageUrl);
-    upsertMeta(
-      'name',
-      'twitter:image:alt',
-      'Serene sunlit massage room at Aaranya Spa in Vaishali Nagar, Jaipur'
-    );
+    upsertMeta('name', 'twitter:title', payload.title);
+    upsertMeta('name', 'twitter:description', payload.description);
+    upsertMeta('name', 'twitter:image', payload.ogImageUrl);
+    upsertMeta('name', 'twitter:image:alt', payload.ogImageAlt);
 
-    if (noindex) {
+    if (payload.noindex || !payload.canonicalUrl) {
       removeLink('canonical');
+      const ogUrl = document.head.querySelector('meta[property="og:url"]');
+      if (ogUrl) ogUrl.remove();
     } else {
-      upsertMeta('property', 'og:url', canonicalUrl);
-      upsertLink('canonical', canonicalUrl);
-    }
-
-    const address = {
-      '@type': 'PostalAddress',
-      streetAddress: siteConfig.streetAddress,
-      addressLocality: siteConfig.city,
-      addressRegion: siteConfig.state,
-      postalCode: siteConfig.postalCode,
-      addressCountry: siteConfig.countryCode,
-    };
-
-    const businessId = `${siteConfig.siteUrl}/#business`;
-    const sameAs = [siteConfig.social?.instagram, siteConfig.social?.facebook].filter(Boolean);
-
-    const businessSchema = {
-      '@context': 'https://schema.org',
-      '@type': ['DaySpa', 'LocalBusiness'],
-      '@id': businessId,
-      name: siteConfig.brandName,
-      description:
-        'A serene wellness spa in Nemi Nagar, Vaishali Nagar, Jaipur near Gandhi Path Rd offering Swedish massage, deep tissue massage, aromatherapy, couple spa, relaxation massage, and body spa treatments.',
-      url: `${siteConfig.siteUrl}/`,
-      logo: logoUrl,
-      image: ogImageUrl,
-      telephone: siteConfig.phoneRaw,
-      email: siteConfig.email,
-      address,
-      hasMap: siteConfig.googleMapsUrl,
-      areaServed: [
-        {
-          '@type': 'Place',
-          name: `${siteConfig.subLocality}, ${siteConfig.neighborhood}, ${siteConfig.city}`,
-        },
-        {
-          '@type': 'Place',
-          name: `${siteConfig.neighborhood}, ${siteConfig.city}`,
-        },
-        {
-          '@type': 'City',
-          name: siteConfig.city,
-        },
-      ],
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Spa & Wellness Services',
-        itemListElement: services.map((service) => ({
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: service.title,
-            description: service.shortDescription,
-            url: `${siteConfig.siteUrl}${service.route.split('#')[0]}`,
-          },
-        })),
-      },
-    };
-
-    if (sameAs.length > 0) {
-      businessSchema.sameAs = sameAs;
-    }
-
-    if (siteConfig.openingHoursSchema && siteConfig.openingHoursSchema.length > 0) {
-      businessSchema.openingHours = siteConfig.openingHoursSchema;
-    }
-
-    const schemas = [businessSchema];
-
-    if (serviceName) {
-      schemas.push({
-        '@context': 'https://schema.org',
-        '@type': 'Service',
-        name: serviceName,
-        provider: {
-          '@id': businessId,
-        },
-        areaServed: {
-          '@type': 'City',
-          name: siteConfig.city,
-        },
-        url: canonicalUrl,
-      });
-    }
-
-    if (!noindex && normalizedPath !== '/') {
-      const trail = breadcrumbs
-        ? breadcrumbs.map((crumb, idx) => ({
-            '@type': 'ListItem',
-            position: idx + 1,
-            name: crumb.name,
-            item: crumb.path === '/' ? `${siteConfig.siteUrl}/` : `${siteConfig.siteUrl}${crumb.path}`,
-          }))
-        : routeLabels[normalizedPath]
-          ? [
-              {
-                '@type': 'ListItem',
-                position: 1,
-                name: 'Home',
-                item: `${siteConfig.siteUrl}/`,
-              },
-              {
-                '@type': 'ListItem',
-                position: 2,
-                name: routeLabels[normalizedPath],
-                item: canonicalUrl,
-              },
-            ]
-          : null;
-
-      if (trail) {
-        schemas.push({
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: trail,
-        });
-      }
-    }
-
-    if (!noindex && Array.isArray(faqs) && faqs.length > 0) {
-      schemas.push({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faqs.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer,
-          },
-        })),
-      });
+      upsertMeta('property', 'og:url', payload.canonicalUrl);
+      upsertLink('canonical', payload.canonicalUrl);
     }
 
     let script = document.getElementById(SCHEMA_SCRIPT_ID);
@@ -237,8 +85,18 @@ export default function Seo({
       script.id = SCHEMA_SCRIPT_ID;
       document.head.appendChild(script);
     }
-    script.textContent = JSON.stringify(schemas.length === 1 ? schemas[0] : schemas);
-  }, [title, description, path, serviceName, faqs, breadcrumbs, noindex]);
+    script.textContent = JSON.stringify(payload.jsonLd);
+  }, [
+    props.title,
+    props.description,
+    props.path,
+    props.serviceName,
+    props.faqs,
+    props.breadcrumbs,
+    props.article,
+    props.ogType,
+    props.noindex,
+  ]);
 
   return null;
 }

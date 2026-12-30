@@ -94,7 +94,7 @@ export const services = [
     title: 'Relaxation Massage',
     category: 'massage',
     categoryLabel: 'Massage Therapy',
-    route: '/massage-therapy#relaxation',
+    route: '/relaxation-massage-jaipur',
     image: relaxationImg,
     imageAlt:
       'Tranquil spa relaxation corner with ivory linen daybed, warm wooden table with herbal tea, and soft natural shadows in Jaipur',
